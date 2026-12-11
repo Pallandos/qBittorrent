@@ -41,3 +41,7 @@ src/icons/skin/build-icons/icons/*.png
 
 # CMake build directory
 build/
+
+# Docker compose data
+/docker/config/
+/docker/downloads/

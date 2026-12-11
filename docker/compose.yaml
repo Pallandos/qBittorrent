@@ -1,0 +1,24 @@
+services:
+  qbittorrent:
+    image: ghcr.io/pallandos/qbittorrent:latest
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: qbittorrent
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      UMASK: "022"
+      TZ: Etc/UTC
+      WEBUI_PORT: "8080"
+      TORRENTING_PORT: "6881"
+    volumes:
+      - ./config:/config
+      - ./downloads:/downloads
+    ports:
+      - "8080:8080"
+      - "6881:6881/tcp"
+      - "6881:6881/udp"
+    restart: unless-stopped
+    # Give qBittorrent time to save resume data on a large session.
+    stop_grace_period: 30s
