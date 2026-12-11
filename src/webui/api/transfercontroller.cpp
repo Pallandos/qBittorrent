@@ -53,6 +53,11 @@ const QString KEY_TRANSFER_UP_LIMIT = u"up_limit"_s;
 const QString KEY_TRANSFER_DL_LIMIT = u"dl_limit"_s;
 const QString KEY_TRANSFER_ALT_UP_LIMIT = u"alt_up_limit"_s;
 const QString KEY_TRANSFER_ALT_DL_LIMIT = u"alt_dl_limit"_s;
+const QString KEY_TRANSFER_ALLTIME_DL = u"alltime_dl"_s;
+const QString KEY_TRANSFER_ALLTIME_UL = u"alltime_ul"_s;
+const QString KEY_TRANSFER_GLOBAL_RATIO = u"global_ratio"_s;
+const QString KEY_TRANSFER_TOTAL_WASTE_SESSION = u"total_wasted_session"_s;
+const QString KEY_TRANSFER_TOTAL_PEER_CONNECTIONS = u"total_peer_connections"_s;
 
 // Returns the global transfer information in JSON format.
 // The return value is a JSON-formatted dictionary.
@@ -67,6 +72,11 @@ const QString KEY_TRANSFER_ALT_DL_LIMIT = u"alt_dl_limit"_s;
 //   - "last_external_address_v6": external IPv6 address
 //   - "dht_nodes": DHT nodes connected to
 //   - "connection_status": Connection status
+//   - "alltime_dl": All-time data downloaded
+//   - "alltime_ul": All-time data uploaded
+//   - "global_ratio": All-time share ratio
+//   - "total_wasted_session": Data wasted this session
+//   - "total_peer_connections": Number of connected peers
 void TransferController::infoAction()
 {
     const auto *btSession = BitTorrent::Session::instance();
@@ -80,6 +90,13 @@ void TransferController::infoAction()
     dict[KEY_TRANSFER_UPDATA] = static_cast<qint64>(sessionStatus.totalPayloadUpload);
     dict[KEY_TRANSFER_DLRATELIMIT] = btSession->downloadSpeedLimit();
     dict[KEY_TRANSFER_UPRATELIMIT] = btSession->uploadSpeedLimit();
+    dict[KEY_TRANSFER_ALLTIME_DL] = sessionStatus.allTimeDownload;
+    dict[KEY_TRANSFER_ALLTIME_UL] = sessionStatus.allTimeUpload;
+    dict[KEY_TRANSFER_GLOBAL_RATIO] = ((sessionStatus.allTimeDownload > 0) && (sessionStatus.allTimeUpload > 0))
+        ? Utils::String::fromDouble(static_cast<qreal>(sessionStatus.allTimeUpload) / sessionStatus.allTimeDownload, 2)
+        : u"-"_s;
+    dict[KEY_TRANSFER_TOTAL_WASTE_SESSION] = sessionStatus.totalWasted;
+    dict[KEY_TRANSFER_TOTAL_PEER_CONNECTIONS] = sessionStatus.peersCount;
     dict[KEY_TRANSFER_LAST_EXTERNAL_ADDRESS_V4] = btSession->lastExternalIPv4Address();
     dict[KEY_TRANSFER_LAST_EXTERNAL_ADDRESS_V6] = btSession->lastExternalIPv6Address();
     dict[KEY_TRANSFER_DHT_NODES] = static_cast<qint64>(sessionStatus.dhtNodes);

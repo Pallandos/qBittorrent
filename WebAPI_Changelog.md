@@ -2,6 +2,12 @@
 
 ## 2.17.0
 
+* `transfer/info` endpoint includes the following statistics data:
+  * `alltime_dl` (int) - all-time downloaded bytes
+  * `alltime_ul` (int) - all-time uploaded bytes
+  * `global_ratio` (string) - all-time share ratio, formatted with 2 decimal places (`-` when not computable)
+  * `total_wasted_session` (int) - bytes wasted this session
+  * `total_peer_connections` (int) - number of connected peers
 * [#25484](https://github.com/qbittorrent/qBittorrent/pull/25484)
   * `app/preferences` endpoint omits the following keys: `dyndns_password`, `mail_notification_password` and `proxy_password`.
     These fields now behave like the `web_ui_password` field. The client should only set them via `app/setPreferences` when the user updates them.
