@@ -477,9 +477,14 @@ void SyncController::updateFreeDiskSpace(const qint64 freeDiskSpace)
 // Server state map may contain the following keys:
 //  - "connection_status": connection status
 //  - "dht_nodes": DHT nodes count
+//  - "alltime_dl": all-time downloaded bytes
+//  - "alltime_ul": all-time uploaded bytes
 //  - "dl_info_data": bytes downloaded
 //  - "dl_info_speed": download speed
 //  - "dl_rate_limit: download rate limit
+//  - "global_ratio": all-time share ratio
+//  - "total_wasted_session": bytes wasted this session
+//  - "total_peer_connections": number of connected peers
 //  - "last_external_address_v4": last external address v4
 //  - "last_external_address_v6": last external address v6
 //  - "up_info_data: bytes uploaded
