@@ -18,6 +18,24 @@ The database is licensed under the [Creative Commons Attribution 4.0 Internation
 [IP to Country Lite database]: https://db-ip.com/db/download/ip-to-country-lite
 [libtorrent]: https://libtorrent.org/
 
+## This fork
+
+This is a personal fork of [qBittorrent](https://github.com/qbittorrent/qBittorrent).
+On top of upstream `master` it adds:
+
+- **All-time transfer statistics in the Web API.** `/api/v2/transfer/info` and
+  the `server_state` object from `/api/v2/sync/maindata` now report `alltime_dl`,
+  `alltime_ul`, `global_ratio`, `total_wasted_session` and
+  `total_peer_connections`, alongside the existing session statistics.
+- **A Docker image** built from this source tree. It runs headless
+  `qbittorrent-nox` with the Web UI enabled and is published as
+  `ghcr.io/pallandos/qbittorrent`. See [docker/README.md](docker/README.md) for
+  the compose file and the `PUID`/`PGID`, `WEBUI_PORT` and `TORRENTING_PORT`
+  variables.
+
+Upstream changes are merged in regularly. Building from source is unchanged;
+see [INSTALL].
+
 ## Installation
 
 Refer to the [INSTALL] file.

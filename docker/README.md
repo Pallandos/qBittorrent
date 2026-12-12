@@ -5,7 +5,7 @@ running the headless `qbittorrent-nox` binary with the Web UI enabled.
 
 ## Image
 
-```
+```text
 ghcr.io/pallandos/qbittorrent:latest
 ```
 
@@ -32,21 +32,21 @@ generated on every start.
 
 ## Volumes
 
-| Path         | Purpose                                              |
-| ------------ | ---------------------------------------------------- |
-| `/config`    | qBittorrent configuration, resume data and cache     |
-| `/downloads` | Default download and incomplete-download directory   |
+| Path         | Purpose                                            |
+| ------------ | -------------------------------------------------- |
+| `/config`    | qBittorrent configuration, resume data and cache   |
+| `/downloads` | Default download and incomplete-download directory |
 
 With the bundled compose file these are `docker/config` and `docker/downloads`.
 Both directories are git-ignored.
 
 ## Ports
 
-| Port        | Purpose             |
-| ----------- | ------------------- |
-| `8080/tcp`  | Web UI              |
-| `6881/tcp`  | BitTorrent (TCP)    |
-| `6881/udp`  | BitTorrent (UDP)    |
+| Port       | Purpose          |
+| ---------- | ---------------- |
+| `8080/tcp` | Web UI           |
+| `6881/tcp` | BitTorrent (TCP) |
+| `6881/udp` | BitTorrent (UDP) |
 
 If you change `WEBUI_PORT`, publish the same port on both sides of the mapping:
 `-p 8123:8123` with `WEBUI_PORT=8123`. qBittorrent compares the `Host` header
@@ -55,14 +55,14 @@ invalid host header.
 
 ## Environment variables
 
-| Variable          | Default | Purpose                                                    |
-| ----------------- | ------- | ---------------------------------------------------------- |
-| `PUID`            | `1000`  | UID the container drops to                                 |
-| `PGID`            | `1000`  | GID the container drops to                                 |
-| `UMASK`           | `022`   | File creation mask                                         |
-| `TZ`              | unset   | Container time zone                                        |
-| `WEBUI_PORT`      | unset   | Web UI port; must match the published port                 |
-| `TORRENTING_PORT` | unset   | Listening port; must match the published port              |
+| Variable          | Default | Purpose                                       |
+| ----------------- | ------- | --------------------------------------------- |
+| `PUID`            | `1000`  | UID the container drops to                    |
+| `PGID`            | `1000`  | GID the container drops to                    |
+| `UMASK`           | `022`   | File creation mask                            |
+| `TZ`              | unset   | Container time zone                           |
+| `WEBUI_PORT`      | unset   | Web UI port; must match the published port    |
+| `TORRENTING_PORT` | unset   | Listening port; must match the published port |
 
 When `WEBUI_PORT` or `TORRENTING_PORT` is set, the entrypoint passes the value
 to `qbittorrent-nox` on every start. That writes the value into preferences, so
